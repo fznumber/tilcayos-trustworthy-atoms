@@ -258,13 +258,11 @@ def render_slide(shot, index, output):
         )
         draw.text(
             (165, 650),
-            "github.com/DL4EM/michack3-trustworthy-atoms",
+            "github.com/fznumber/tiksi-trustworthy-atoms",
             font=font(34),
             fill=MUTED,
         )
-        draw.text(
-            (165, 715), "team/trustworthy-atoms branch", font=font(30), fill=MUTED
-        )
+        draw.text((165, 715), "main branch · team Tiksi", font=font(30), fill=MUTED)
 
     # Footer and shot counter.
     draw.line((70, 955, 1850, 955), fill="#24364b", width=2)

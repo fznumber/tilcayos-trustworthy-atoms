@@ -1,6 +1,9 @@
 # Tiksi submission — Microscopy Hackathon 3, challenge 1.18
 
-**Can we trust the atoms?** This package contains the frozen method, full-coverage
+**Can we trust the atoms?**  
+**Team repository:** <https://github.com/fznumber/tiksi-trustworthy-atoms>
+
+This package contains the frozen method, full-coverage
 predictions and metrics for the ten ParticleLocSeg experimental images, the
 404-scene synthetic test evaluation, the raw/enhanced change audit, and the
 scientific interpretation. It also includes the final two-page scientific

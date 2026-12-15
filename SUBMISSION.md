@@ -1,6 +1,6 @@
 # Challenge 1.18 submission
 
-**Public team branch:** <https://github.com/fznumber/michack3-trustworthy-atoms/tree/feature/trustworthy-atoms>
+**Public team repository:** <https://github.com/fznumber/tiksi-trustworthy-atoms>
 
 The complete Tiksi submission package is in
 [`submissions/reto-1-18/`](submissions/reto-1-18/).
