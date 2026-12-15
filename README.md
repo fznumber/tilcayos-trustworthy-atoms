@@ -43,6 +43,9 @@ Run the notebook cells from the top. On Windows PowerShell, use `py -m venv .ven
 
 ## Tiksi team method
 
+**Team branch:** <https://github.com/fznumber/michack3-trustworthy-atoms/tree/feature/trustworthy-atoms>  
+**Submission index:** [`SUBMISSION.md`](SUBMISSION.md)
+
 This branch adds a frozen, CPU-only method for the challenge question: compare
 the same detector before and after enhancement, classify every raw/enhanced
 change, and rank unreliable images without dropping images from evaluation.
