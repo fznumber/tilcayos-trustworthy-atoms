@@ -14,4 +14,4 @@
 
 [08] On experimental data, seven hundred twenty-five detections are stable, fourteen move by more than one pixel, none are gained, and twenty-six raw maxima are lost. The disagreement is visible instead of hidden.
 
-[09] Everything is reproducible, open, and honest about what the data do not prove. Tiksi.
+[09] Everything is reproducible, open, and honest about what the data do not prove. Tilcayos.

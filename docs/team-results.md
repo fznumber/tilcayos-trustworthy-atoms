@@ -1,6 +1,6 @@
 # Challenge 1.18 results and scientific interpretation
 
-**Team:** Tiksi  
+**Team:** Tilcayos  
 **Evaluation radius:** 2 pixels  
 **Image success threshold:** F1 >= 0.8  
 **Data:** ParticleLocSeg public controlled noise ladder (500 base scenes) and ten ParticleLocSeg experimental images

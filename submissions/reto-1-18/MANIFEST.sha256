@@ -1,6 +1,6 @@
-124a699fe1d31351113bec45c5f40cdaebb9eda6da5208a12524df672c8351c2  ./document/tiksi-reto-1-18.html
-a66dac644205dba7136d170ff8dc71e11983676d3168e55cd14a7b9cafad0f3e  ./document/tiksi-reto-1-18.md
-fb13e635d782d027b8f2adb9b2088b4035d0cfd93b31cf88cfa9219ffc4c579f  ./document/tiksi-reto-1-18.pdf
+6871f2d4ee9e57dd4b30087ef8377dfc2ec4cd6351bfc79388a8e9bee72254b6  ./document/tilcayos-reto-1-18.html
+4ca6154b0984dadd1292d55a02a6bd23c4d4384d60387661e51259ce744ffadb  ./document/tilcayos-reto-1-18.md
+92dbb2563f0b41097c2071f39814ad50dbdfc847b6ee23eb8d32a7ec5caeaac6  ./document/tilcayos-reto-1-18.pdf
 e0002d679239bd1f37c23ec67a19cdeae6374a5931119c9351ac5d4e239f216e  ./environment.txt
 77ef6b2b5fec8888d0565bb7c6ff27d5115f9d0515c9f2c2150e74953bd681e3  ./experimental/changes.csv
 d5097aef9b0370a54bf5e118282fda9c550a4ea05a1ef144d57f08e4ebf1ab27  ./experimental/per_image.csv
@@ -11,13 +11,13 @@ df5d06b0f4be63de0a9cc8d3f0a1205fadffa360d3c95e28c261ab1328ddc5a3  ./experimental
 2c2d2dd267cade773b0159e037e9397d220b7a52b81aefefcb8fa1516757e3d8  ./experimental/trustworthy.png
 a969eade3de1d6577a74a7b6855fb3b9190949cebc45f23c72b07b44e3c10055  ./experimental/worst_failure.png
 ea57fbaf53b2a394e4064ce065f30b5e40d6f565004e6fe31977f151a63cc365  ./model/image_confidence.json
-9470594f6ffd605b95005e3dad8e5a27ce947f1b9055c9455e89db1e7d4dfc3f  ./README.md
+d560d4b7474eaabe0ffea150f3d7af7452ce7aed04b8061d48ecde9446457aa8  ./README.md
 6a169c4780f32203afae67f4d9542e308149eea5d9bb7e71382b3d291f6350b4  ./synthetic-test/per_image.csv
 e1c6e23139a097ce2d57449d61c7101038ebacd59341ddf2f16900e5255acf7b  ./synthetic-test/results.png
 929b06af77aaed355f9253b881898f0a2fcf21610bb2c0b343ded73c1cfd4626  ./synthetic-test/selective.csv
 e78ac3369f07468ef42449b5ca37aab5466124258b2043466140e0e563584bf7  ./synthetic-test/summary.json
 af1b2694415ba34c61fe593de821ab735e00d07794dbc5005645718fb126b4f6  ./synthetic-test/trustworthy.png
 0d6b7facf9d51ba6ef2a994a75f8afc573a89b9922b888e4e1866729ac4121ce  ./synthetic-test/worst_failure.png
-a5b7994f85aca95c0e368ba9b95a091fb58070e72919b2fc0e072cb094d3f71d  ./video/tiksi-reto-1-18.mp4
-55771bded7704f4b32fd56022d3f414ebb0e01a04ead055a30ad8500efdce6c0  ./video/tiksi-reto-1-18.srt
-061e6f03159ff147e508b4f3709badf1a1a1a639e733f77f774675ef46eedd89  ./video/voiceover.txt
+192b57a4f5b3e0a65f74a139145574e873f560aa106a829065776ae857ee5393  ./video/tilcayos-reto-1-18.mp4
+abf96aa5e8cdabd0131440d893ecd59fbf730f48bc243a18c84eb1bcffddd44e  ./video/tilcayos-reto-1-18.srt
+d4e5118556b622353d63389ca1a7418e40b79755adb4094a7549166dc059ff7d  ./video/voiceover.txt

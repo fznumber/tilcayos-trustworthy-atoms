@@ -1,14 +1,14 @@
 # Two-minute video storyboard — challenge 1.18
 
 **Title:** *Can we trust the atoms?*  
-**Team:** Tiksi  
+**Team:** Tilcayos  
 **Format:** 16:9, 1080p, English voice-over with Spanish subtitles optional.  
 **Rule:** show real generated outputs for at least 70% of the runtime; no
 decorative “AI” imagery.
 
 **Production status (15 December 2026):** rendered as
-`submissions/reto-1-18/video/tiksi-reto-1-18.mp4` (110.8 s, 1920x1080, H.264,
-AAC), with synchronized captions in `tiksi-reto-1-18.srt` and the exact
+`submissions/reto-1-18/video/tilcayos-reto-1-18.mp4` (111.0 s, 1920x1080, H.264,
+AAC), with synchronized captions in `tilcayos-reto-1-18.srt` and the exact
 narration in `voiceover.txt`. The renderer is
 `scripts/make_submission_video.py`; all numbers and figures are taken from the
 frozen submission bundle. The narration is AI-synthesized with Microsoft Edge
@@ -30,7 +30,7 @@ summary; the exact spoken wording is in `submissions/reto-1-18/video/voiceover.t
 | 1:11.0–1:19.5 | Experimental results table or bars: raw 0.9436, Gaussian 0.9274, proposed 0.9521. | **Experimental transfer: F1 0.9521** | “On ten experimental images, the method also transfers: F1 0.9521, better than both starter baselines.” |
 | 1:19.5–1:30.6 | `synthetic-test/worst_failure.png`; point to missed white reference circles and noisy raw maxima. | **Failure case: F1 0.1887** | “Not every failure is solved. This extreme-noise scene has F1 0.189. The image is correctly ranked as high risk—but a missing column is still not proof that an atom is absent.” |
 | 1:30.6–1:43.9 | Experimental audit figure; zoom to a moved amber column and cyan lost raw maximum. | **725 stable · 14 moved · 0 gained · 26 lost** | “On experimental data, 725 detections are stable, 14 move by more than one pixel, none are gained, and 26 raw maxima are lost. The disagreement is visible instead of hidden.” |
-| 1:43.9–1:50.8 | Black screen → GitHub/repository URL, model hash, tests badge, **Tiksi**. | **Open source · CPU-only · deterministic** | “Everything is reproducible, open, and honest about what the data do not prove. Tiksi.” |
+| 1:43.9–1:50.8 | Black screen → GitHub/repository URL, model hash, tests badge, **Tilcayos**. | **Open source · CPU-only · deterministic** | “Everything is reproducible, open, and honest about what the data do not prove. Tilcayos.” |
 
 ## Existing assets
 
@@ -50,7 +50,7 @@ summary; the exact spoken wording is in `submissions/reto-1-18/video/voiceover.t
 - [x] Use the frozen packaged assets; do not rerun with different parameters.
 - [x] Keep every quantitative number identical to the packaged `summary.json`.
 - [x] Add captions for all spoken numbers.
-- [x] End with the repository URL and “Tiksi”.
+- [x] End with the repository URL and “Tilcayos”.
 - [x] Check that no experimental reference is described as ground truth.
 - [x] Check that “confidence” is described as a risk ranking, not an atomic probability.
 - [x] Export 1080p H.264 MP4, AAC audio, under 120 seconds.

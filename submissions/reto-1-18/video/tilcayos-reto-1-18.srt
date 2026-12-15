@@ -31,5 +31,5 @@ This extreme-noise scene has F1 point one eight eight seven. The image is correc
 On experimental data, seven hundred twenty-five detections are stable, fourteen move by more than one pixel, none are gained, and twenty-six raw maxima are lost. The disagreement is visible instead of hidden.
 
 9
-00:01:43,872 --> 00:01:50,802
-Everything is reproducible, open, and honest about what the data do not prove. Tiksi.
+00:01:43,872 --> 00:01:50,994
+Everything is reproducible, open, and honest about what the data do not prove. Tilcayos.

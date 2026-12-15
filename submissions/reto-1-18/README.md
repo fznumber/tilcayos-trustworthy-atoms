@@ -1,13 +1,13 @@
-# Tiksi submission — Microscopy Hackathon 3, challenge 1.18
+# Tilcayos submission — Microscopy Hackathon 3, challenge 1.18
 
 **Can we trust the atoms?**  
-**Team repository:** <https://github.com/fznumber/tiksi-trustworthy-atoms>
+**Team repository:** <https://github.com/fznumber/tilcayos-trustworthy-atoms>
 
 This package contains the frozen method, full-coverage
 predictions and metrics for the ten ParticleLocSeg experimental images, the
 404-scene synthetic test evaluation, the raw/enhanced change audit, and the
 scientific interpretation. It also includes the final two-page scientific
-document, the 110.8-second video with voice-over and captions, and the frozen
+document, the 111.0-second video with voice-over and captions, and the frozen
 model needed to reproduce the reported results.
 
 ## Method in one paragraph
@@ -36,12 +36,12 @@ reduces the accepted-image failure rate from 4.414% (Gaussian starter) to
 
 ```text
 document/
-  tiksi-reto-1-18.pdf   # final two-page scientific document
-  tiksi-reto-1-18.html  # rendered source for the PDF
-  tiksi-reto-1-18.md    # Markdown source of the scientific document
+  tilcayos-reto-1-18.pdf   # final two-page scientific document
+  tilcayos-reto-1-18.html  # rendered source for the PDF
+  tilcayos-reto-1-18.md    # Markdown source of the scientific document
 video/
-  tiksi-reto-1-18.mp4   # 110.8 s, 1920x1080, English voice-over
-  tiksi-reto-1-18.srt   # synchronized English captions
+  tilcayos-reto-1-18.mp4   # 111.0 s, 1920x1080, English voice-over
+  tilcayos-reto-1-18.srt   # synchronized English captions
   voiceover.txt         # shot-by-shot narration text
 experimental/
   predictions.csv       # standalone submission CSV: image_id,x,y,confidence,image_confidence
@@ -122,7 +122,7 @@ python scripts/make_submission_video.py
 
 The source narratives are [`docs/team-submission.md`](../../docs/team-submission.md)
 and [`docs/team-video-storyboard.md`](../../docs/team-video-storyboard.md).
-The final PDF is exactly two A4 pages, and the final MP4 is 110.8 seconds
+The final PDF is exactly two A4 pages, and the final MP4 is 111.0 seconds
 long. The narration is generated with Microsoft Edge TTS using
 `en-US-JennyNeural` at `+8%` rate; the exact text and final captions are
 included for review.

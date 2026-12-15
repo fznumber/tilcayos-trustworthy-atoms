@@ -118,13 +118,13 @@ SHOTS = [
         ),
     },
     {
-        "kicker": "TIKSI",
+        "kicker": "TILCAYOS",
         "title": "Open source · CPU-only · deterministic",
         "subtitle": "Coordinates + confidence + full coverage + uncertainty visible",
         "visual": "end",
         "voice": (
             "Everything is reproducible, open, and honest about what the data do not "
-            "prove. Tiksi."
+            "prove. Tilcayos."
         ),
     },
 ]
@@ -249,7 +249,7 @@ def render_slide(shot, index, output):
         )
         image.paste(source, ((WIDTH - source.width) // 2, content_top + 10))
     elif visual == "end":
-        draw.text((160, 350), "Tiksi", font=font(150, "Black"), fill=TEAL)
+        draw.text((160, 350), "Tilcayos", font=font(150, "Black"), fill=TEAL)
         draw.text(
             (165, 545),
             "Can we trust the atoms?",
@@ -258,11 +258,11 @@ def render_slide(shot, index, output):
         )
         draw.text(
             (165, 650),
-            "github.com/fznumber/tiksi-trustworthy-atoms",
+            "github.com/fznumber/tilcayos-trustworthy-atoms",
             font=font(34),
             fill=MUTED,
         )
-        draw.text((165, 715), "main branch · team Tiksi", font=font(30), fill=MUTED)
+        draw.text((165, 715), "main branch · team Tilcayos", font=font(30), fill=MUTED)
 
     # Footer and shot counter.
     draw.line((70, 955, 1850, 955), fill="#24364b", width=2)
@@ -395,7 +395,7 @@ def main():
 
     concat = work / "concat.txt"
     concat.write_text("".join(f"file '{segment.resolve()}'\n" for segment in segments))
-    output = SUBMISSION / "video" / "tiksi-reto-1-18.mp4"
+    output = SUBMISSION / "video" / "tilcayos-reto-1-18.mp4"
     output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
@@ -417,7 +417,7 @@ def main():
         ],
         check=True,
     )
-    srt = SUBMISSION / "video" / "tiksi-reto-1-18.srt"
+    srt = SUBMISSION / "video" / "tilcayos-reto-1-18.srt"
     srt.write_text(
         "\n\n".join(
             f"{index}\n{start} --> {end}\n{text}"

@@ -4,7 +4,7 @@
 
 A public-data challenge for [Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/), open to every site. Run the starter on a laptop or in Google Colab; no GPU is needed.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/tiksi-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) **or [run locally](#run-locally)**
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/tilcayos-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) **or [run locally](#run-locally)**
 
 ## The scientific problem
 
@@ -31,7 +31,7 @@ For your own GPU model, select **Runtime → Change runtime type → GPU** befor
 Python 3.10 or newer; no GPU required:
 
 ```bash
-git clone https://github.com/fznumber/tiksi-trustworthy-atoms.git
+git clone https://github.com/fznumber/tilcayos-trustworthy-atoms.git
 cd michack3-trustworthy-atoms
 python3 -m venv .venv
 source .venv/bin/activate
@@ -41,9 +41,9 @@ jupyter lab notebooks/01_getting_started.ipynb
 
 Run the notebook cells from the top. On Windows PowerShell, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` for the environment steps.
 
-## Tiksi team method
+## Tilcayos team method
 
-**Team repository:** <https://github.com/fznumber/tiksi-trustworthy-atoms>  
+**Team repository:** <https://github.com/fznumber/tilcayos-trustworthy-atoms>  
 **Submission index:** [`SUBMISSION.md`](SUBMISSION.md)
 
 This branch adds a frozen, CPU-only method for the challenge question: compare
@@ -80,10 +80,10 @@ reduces the accepted-image failure rate from 4.414% to 0.124%.
 
 ### Final deliverables
 
-- [Two-page scientific document](submissions/reto-1-18/document/tiksi-reto-1-18.pdf)
+- [Two-page scientific document](submissions/reto-1-18/document/tilcayos-reto-1-18.pdf)
   — A4 PDF generated from the frozen results and limitations.
-- [Two-minute video](submissions/reto-1-18/video/tiksi-reto-1-18.mp4)
-  — 110.8 seconds, 1920x1080, English voice-over with an SRT caption track.
+- [Two-minute video](submissions/reto-1-18/video/tilcayos-reto-1-18.mp4)
+  — 111.0 seconds, 1920x1080, English voice-over with an SRT caption track.
 - [Complete submission package](submissions/reto-1-18/README.md)
   — standalone predictions, metrics, change audit, figures, frozen model,
   environment record, and SHA-256 manifest.
@@ -124,4 +124,4 @@ The baseline normalizes intensities, optionally applies a Gaussian filter, finds
 
 ## License and attribution
 
-Original starter code and documentation: [MIT](LICENSE). This standalone Team Tiksi repository preserves the history and attribution of the public challenge starter at <https://github.com/DL4EM/michack3-trustworthy-atoms>. ParticleLocSeg and the Wei benchmark retain **CC BY 4.0** licenses; cite the datasets and associated papers listed in [data/README.md](data/README.md). Downloaded datasets and generated outputs are excluded from Git.
+Original starter code and documentation: [MIT](LICENSE). This standalone Team Tilcayos repository preserves the history and attribution of the public challenge starter at <https://github.com/DL4EM/michack3-trustworthy-atoms>. ParticleLocSeg and the Wei benchmark retain **CC BY 4.0** licenses; cite the datasets and associated papers listed in [data/README.md](data/README.md). Downloaded datasets and generated outputs are excluded from Git.

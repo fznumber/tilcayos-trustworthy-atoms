@@ -1,7 +1,7 @@
 # Team method for challenge 1.18 — frozen protocol
 
 **Freeze date:** 15 December 2026  
-**Team:** Tiksi  
+**Team:** Tilcayos  
 **Question:** does enhancement preserve atomic-column measurements, and can unreliable measurements be identified?
 
 ## Method

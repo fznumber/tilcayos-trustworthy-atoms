@@ -1,7 +1,7 @@
 # Can we trust the atoms?
 
 **Microscopy Hackathon 3 — Challenge 1.18**  
-**Team Tiksi** · 15 December 2026
+**Team Tilcayos** · 15 December 2026
 
 ## Abstract
 

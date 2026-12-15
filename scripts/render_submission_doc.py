@@ -59,17 +59,17 @@ def main():
     if browser is None:
         raise FileNotFoundError("Chrome or Chromium is required to render the PDF")
     args.out.mkdir(parents=True, exist_ok=True)
-    source_copy = args.out / "tiksi-reto-1-18.md"
+    source_copy = args.out / "tilcayos-reto-1-18.md"
     source_copy.write_text(args.source.read_text(encoding="utf-8"), encoding="utf-8")
     body = markdown.markdown(
         args.source.read_text(encoding="utf-8"),
         extensions=["tables", "fenced_code", "sane_lists"],
     )
     html = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>"
-    html_path = args.out / "tiksi-reto-1-18.html"
+    html_path = args.out / "tilcayos-reto-1-18.html"
     html_path.write_text(html, encoding="utf-8")
 
-    pdf = args.out / "tiksi-reto-1-18.pdf"
+    pdf = args.out / "tilcayos-reto-1-18.pdf"
     profile = tempfile.mkdtemp(prefix="chrome-pdf-")
     subprocess.run(
         [
