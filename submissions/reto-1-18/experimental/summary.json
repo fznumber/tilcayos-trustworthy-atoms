@@ -1,0 +1,407 @@
+{
+  "metadata": {
+    "dataset": {
+      "dataset": "ParticleLocSeg",
+      "kind": "experimental",
+      "source": "https://doi.org/10.5281/zenodo.10887716",
+      "license": "CC-BY-4.0",
+      "coordinate_order": "xy = column,row",
+      "coordinate_unit": "pixel",
+      "source_md5": "56bed6de4121b6af80567d7b856a6c83",
+      "experimental_labels": "approximate references",
+      "split_note": "All experimental images test-only. Synthetic variants share base-scene split. Original synthetic test set partitioned into development validation and test; not an official source split.",
+      "n_images": 10
+    },
+    "split": "test",
+    "matching_tolerance_px": 2.0,
+    "method_parameters": {
+      "raw_default": {
+        "sigma": 0.0,
+        "min_distance": 4,
+        "threshold": 0.25
+      },
+      "gaussian_default": {
+        "sigma": 1.0,
+        "min_distance": 4,
+        "threshold": 0.25
+      },
+      "raw_matched": {
+        "sigma": 0.0,
+        "min_distance": 3,
+        "threshold": 0.15
+      },
+      "enhanced": {
+        "sigma": 1.5,
+        "min_distance": 3,
+        "threshold": 0.15
+      }
+    },
+    "agreement_tolerance_px": 2.0,
+    "movement_tolerance_px": 1.0,
+    "confidence_note": "Enhanced image confidence ranks predicted failure risk; it is not a calibrated physical probability. Per-column reliability is geometric. Synthetic validation scenes were used for freezing; experimental references were not used for tuning.",
+    "confidence_model": {
+      "file": "image_confidence.json",
+      "sha256": "ea57fbaf53b2a394e4064ce065f30b5e40d6f565004e6fe31977f151a63cc365",
+      "training": {
+        "dataset": "ladder-all",
+        "split": "validation",
+        "n_images": 1152,
+        "n_groups": 96,
+        "n_failure_images": 14,
+        "failure_prior": 0.012152777777777778,
+        "regularization_c": 0.3,
+        "folds": 5,
+        "seed": 2026,
+        "grouped_cross_validation": {
+          "average_precision": 0.749024882680345,
+          "roc_auc": 0.9919030881245292,
+          "brier_score": 0.00565951472043601
+        }
+      }
+    }
+  },
+  "methods": {
+    "enhanced": {
+      "all_images": {
+        "n_images": 10,
+        "tp": 686,
+        "fp": 53,
+        "fn": 16,
+        "precision": 0.9282814614343707,
+        "recall": 0.9772079772079773,
+        "f1": 0.952116585704372,
+        "mean_error_px": 0.2580698066372027
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.3,
+          "accepted_images": 3,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.3,
+          "minimum_f1": 0.8,
+          "n_images": 3,
+          "tp": 211,
+          "fp": 11,
+          "fn": 7,
+          "precision": 0.9504504504504504,
+          "recall": 0.9678899082568807,
+          "f1": 0.9590909090909091,
+          "mean_error_px": 0.2858873620254677
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 5,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 5,
+          "tp": 344,
+          "fp": 29,
+          "fn": 9,
+          "precision": 0.9222520107238605,
+          "recall": 0.9745042492917847,
+          "f1": 0.9476584022038568,
+          "mean_error_px": 0.281884661958787
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.8,
+          "accepted_images": 8,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.8,
+          "minimum_f1": 0.8,
+          "n_images": 8,
+          "tp": 545,
+          "fp": 45,
+          "fn": 12,
+          "precision": 0.923728813559322,
+          "recall": 0.9784560143626571,
+          "f1": 0.9503051438535309,
+          "mean_error_px": 0.2682967726147387
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 10,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 1.0,
+          "minimum_f1": 0.8,
+          "n_images": 10,
+          "tp": 686,
+          "fp": 53,
+          "fn": 16,
+          "precision": 0.9282814614343707,
+          "recall": 0.9772079772079773,
+          "f1": 0.952116585704372,
+          "mean_error_px": 0.2580698066372027
+        }
+      ]
+    },
+    "gaussian_default": {
+      "all_images": {
+        "n_images": 10,
+        "tp": 651,
+        "fp": 51,
+        "fn": 51,
+        "precision": 0.9273504273504274,
+        "recall": 0.9273504273504274,
+        "f1": 0.9273504273504274,
+        "mean_error_px": 0.26093440342300256
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.3,
+          "accepted_images": 3,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.3,
+          "minimum_f1": 0.8,
+          "n_images": 3,
+          "tp": 188,
+          "fp": 13,
+          "fn": 20,
+          "precision": 0.9353233830845771,
+          "recall": 0.9038461538461539,
+          "f1": 0.9193154034229829,
+          "mean_error_px": 0.2164111602359068
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 5,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 5,
+          "tp": 325,
+          "fp": 29,
+          "fn": 28,
+          "precision": 0.9180790960451978,
+          "recall": 0.9206798866855525,
+          "f1": 0.9193776520509194,
+          "mean_error_px": 0.22423044808200215
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.8,
+          "accepted_images": 8,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.8,
+          "minimum_f1": 0.8,
+          "n_images": 8,
+          "tp": 518,
+          "fp": 44,
+          "fn": 42,
+          "precision": 0.9217081850533808,
+          "recall": 0.925,
+          "f1": 0.9233511586452763,
+          "mean_error_px": 0.24348867766374607
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 10,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 1.0,
+          "minimum_f1": 0.8,
+          "n_images": 10,
+          "tp": 651,
+          "fp": 51,
+          "fn": 51,
+          "precision": 0.9273504273504274,
+          "recall": 0.9273504273504274,
+          "f1": 0.9273504273504274,
+          "mean_error_px": 0.26093440342300256
+        }
+      ]
+    },
+    "raw_default": {
+      "all_images": {
+        "n_images": 10,
+        "tp": 677,
+        "fp": 56,
+        "fn": 25,
+        "precision": 0.9236016371077762,
+        "recall": 0.9643874643874644,
+        "f1": 0.9435540069686411,
+        "mean_error_px": 0.41028500044131694
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.3,
+          "accepted_images": 3,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.3,
+          "minimum_f1": 0.8,
+          "n_images": 3,
+          "tp": 200,
+          "fp": 13,
+          "fn": 8,
+          "precision": 0.9389671361502347,
+          "recall": 0.9615384615384616,
+          "f1": 0.9501187648456056,
+          "mean_error_px": 0.3281232059820072
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 5,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 5,
+          "tp": 341,
+          "fp": 29,
+          "fn": 12,
+          "precision": 0.9216216216216216,
+          "recall": 0.9660056657223796,
+          "f1": 0.9432918395573997,
+          "mean_error_px": 0.3591911355995367
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.8,
+          "accepted_images": 8,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.8,
+          "minimum_f1": 0.8,
+          "n_images": 8,
+          "tp": 542,
+          "fp": 45,
+          "fn": 18,
+          "precision": 0.9233390119250426,
+          "recall": 0.9678571428571429,
+          "f1": 0.9450741063644289,
+          "mean_error_px": 0.38064955454874905
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 10,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 1.0,
+          "minimum_f1": 0.8,
+          "n_images": 10,
+          "tp": 677,
+          "fp": 56,
+          "fn": 25,
+          "precision": 0.9236016371077762,
+          "recall": 0.9643874643874644,
+          "f1": 0.9435540069686411,
+          "mean_error_px": 0.41028500044131694
+        }
+      ]
+    },
+    "raw_matched": {
+      "all_images": {
+        "n_images": 10,
+        "tp": 694,
+        "fp": 71,
+        "fn": 8,
+        "precision": 0.9071895424836601,
+        "recall": 0.9886039886039886,
+        "f1": 0.9461486025903204,
+        "mean_error_px": 0.4173915523359055
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.3,
+          "accepted_images": 3,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.3,
+          "minimum_f1": 0.8,
+          "n_images": 3,
+          "tp": 206,
+          "fp": 19,
+          "fn": 2,
+          "precision": 0.9155555555555556,
+          "recall": 0.9903846153846154,
+          "f1": 0.9515011547344111,
+          "mean_error_px": 0.33495719268236934
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 5,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 5,
+          "tp": 334,
+          "fp": 38,
+          "fn": 4,
+          "precision": 0.8978494623655914,
+          "recall": 0.9881656804733728,
+          "f1": 0.9408450704225352,
+          "mean_error_px": 0.37790588692260013
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.8,
+          "accepted_images": 8,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.8,
+          "minimum_f1": 0.8,
+          "n_images": 8,
+          "tp": 554,
+          "fp": 57,
+          "fn": 6,
+          "precision": 0.9067103109656302,
+          "recall": 0.9892857142857143,
+          "f1": 0.946199829205807,
+          "mean_error_px": 0.38759346060186556
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 10,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 1.0,
+          "minimum_f1": 0.8,
+          "n_images": 10,
+          "tp": 694,
+          "fp": 71,
+          "fn": 8,
+          "precision": 0.9071895424836601,
+          "recall": 0.9886039886039886,
+          "f1": 0.9461486025903204,
+          "mean_error_px": 0.4173915523359055
+        }
+      ]
+    }
+  },
+  "paired_enhancement_audit": {
+    "comparison": "raw_matched versus enhanced (same detector settings)",
+    "counts": {
+      "stable": 725,
+      "moved": 14,
+      "gained": 0,
+      "lost": 26
+    },
+    "displacement_px": {
+      "mean": 0.3336856258206464,
+      "median": 0.2787974042706964,
+      "maximum": 1.6058852651476585
+    }
+  }
+}

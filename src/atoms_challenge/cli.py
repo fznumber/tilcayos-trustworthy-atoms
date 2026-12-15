@@ -6,6 +6,13 @@ import json
 from .download import fetch
 from .prepare import demo, particlelocseg, wei
 from .run import evaluate, run_baselines
+from .trustworthy import (
+    DEFAULT_AGREEMENT_TOLERANCE,
+    DEFAULT_CONFIDENCE_MODEL,
+    DEFAULT_CONFIGS,
+    DEFAULT_MOVEMENT_TOLERANCE,
+    run_trustworthy,
+)
 
 
 def main(argv=None):
@@ -41,7 +48,7 @@ def main(argv=None):
         help="Expected checksum recorded at trusted download time",
     )
     p.add_argument("--out", required=True)
-    for command in ["baseline", "evaluate"]:
+    for command in ["baseline", "evaluate", "trustworthy"]:
         p = sub.add_parser(command)
         p.add_argument("--data", required=True)
         p.add_argument("--out", default="outputs/" + command)
@@ -58,6 +65,26 @@ def main(argv=None):
             p.add_argument("--sigma", type=float, default=1.0)
             p.add_argument("--min-distance", type=int, default=4)
             p.add_argument("--threshold", type=float, default=0.25)
+        elif command == "trustworthy":
+            enhanced = DEFAULT_CONFIGS["enhanced"]
+            p.add_argument("--sigma", type=float, default=enhanced.sigma)
+            p.add_argument("--min-distance", type=int, default=enhanced.min_distance)
+            p.add_argument("--threshold", type=float, default=enhanced.threshold)
+            p.add_argument(
+                "--agreement-tolerance",
+                type=float,
+                default=DEFAULT_AGREEMENT_TOLERANCE,
+            )
+            p.add_argument(
+                "--movement-tolerance",
+                type=float,
+                default=DEFAULT_MOVEMENT_TOLERANCE,
+            )
+            p.add_argument(
+                "--confidence-model",
+                default=str(DEFAULT_CONFIDENCE_MODEL),
+                help="JSON model for image-level reliability ranking",
+            )
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--method")
@@ -81,6 +108,19 @@ def main(argv=None):
             args.sigma,
             args.min_distance,
             args.threshold,
+        )
+    elif args.command == "trustworthy":
+        result = run_trustworthy(
+            args.data,
+            args.out,
+            args.split,
+            args.tolerance,
+            args.sigma,
+            args.min_distance,
+            args.threshold,
+            args.agreement_tolerance,
+            args.movement_tolerance,
+            args.confidence_model,
         )
     else:
         result = evaluate(

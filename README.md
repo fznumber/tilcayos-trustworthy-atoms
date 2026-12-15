@@ -41,6 +41,52 @@ jupyter lab notebooks/01_getting_started.ipynb
 
 Run the notebook cells from the top. On Windows PowerShell, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` for the environment steps.
 
+## Tiksi team method
+
+This branch adds a frozen, CPU-only method for the challenge question: compare
+the same detector before and after enhancement, classify every raw/enhanced
+change, and rank unreliable images without dropping images from evaluation.
+
+```bash
+python -m atoms_challenge.cli trustworthy \
+  --data data/prepared/ladder-all --split test \
+  --out outputs/trustworthy-ladder-all-test
+```
+
+The command writes a scorer-compatible standalone
+`predictions_enhanced.csv`, a multi-method `predictions.csv`, a row-level
+`changes.csv` (`stable`, `moved`, `gained`, `lost`), metrics, selective
+coverage curves, and a figure with references and flagged unreliable regions.
+The proposed detector/enhancement parameters were selected on synthetic
+validation scenes. A small logistic model trained only on grouped synthetic
+validation data ranks image-level failure risk; it is included as JSON and
+uses no reference coordinates at inference.
+
+See the [frozen protocol](docs/team-method.md) and
+[results and scientific interpretation](docs/team-results.md) for the full
+reproduction commands, data splits, ablations, limitations, and final scores.
+The ready-to-submit package is indexed in [`SUBMISSION.md`](SUBMISSION.md).
+
+| Evaluation | Raw starter F1 | Gaussian starter F1 | Proposed F1 |
+|---|---:|---:|---:|
+| Full synthetic test (404 scenes / 4848 images) | 0.8288 | 0.9558 | **0.9742** |
+| Experimental transfer (10 images) | 0.9436 | 0.9274 | **0.9521** |
+
+At 50% accepted coverage on the synthetic test, the proposed failure ranker
+reduces the accepted-image failure rate from 4.414% to 0.124%.
+
+### Final deliverables
+
+- [Two-page scientific document](submissions/reto-1-18/document/tiksi-reto-1-18.pdf)
+  — A4 PDF generated from the frozen results and limitations.
+- [Two-minute video](submissions/reto-1-18/video/tiksi-reto-1-18.mp4)
+  — 110.8 seconds, 1920x1080, English voice-over with an SRT caption track.
+- [Complete submission package](submissions/reto-1-18/README.md)
+  — standalone predictions, metrics, change audit, figures, frozen model,
+  environment record, and SHA-256 manifest.
+- [Video storyboard and narration](docs/team-video-storyboard.md) and
+  [document source](docs/team-submission.md).
+
 ## Public data
 
 Start with ten annotated ParticleLocSeg STEM images (**1.33 MB**) using the notebook's public-data cell or the [download commands](data/README.md#run-the-experimental-dataset). Develop on synthetic validation scenes, freeze your method, then evaluate experimental transfer.
