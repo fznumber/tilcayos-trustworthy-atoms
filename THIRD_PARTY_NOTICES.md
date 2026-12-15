@@ -3,6 +3,11 @@
 This repository's original challenge code and team method are MIT licensed;
 see `LICENSE`.
 
+This standalone Team Tiksi repository was developed from the public challenge
+starter at <https://github.com/DL4EM/michack3-trustworthy-atoms>. Its Git
+history and MIT license are preserved. The upstream organization does not
+sponsor or endorse the Tiksi method or submission.
+
 ## Public datasets
 
 ### ParticleLocSeg

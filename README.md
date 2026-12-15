@@ -4,7 +4,7 @@
 
 A public-data challenge for [Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/), open to every site. Run the starter on a laptop or in Google Colab; no GPU is needed.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DL4EM/michack3-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) **or [run locally](#run-locally)**
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/tiksi-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) **or [run locally](#run-locally)**
 
 ## The scientific problem
 
@@ -31,7 +31,7 @@ For your own GPU model, select **Runtime → Change runtime type → GPU** befor
 Python 3.10 or newer; no GPU required:
 
 ```bash
-git clone https://github.com/DL4EM/michack3-trustworthy-atoms.git
+git clone https://github.com/fznumber/tiksi-trustworthy-atoms.git
 cd michack3-trustworthy-atoms
 python3 -m venv .venv
 source .venv/bin/activate
@@ -124,4 +124,4 @@ The baseline normalizes intensities, optionally applies a Gaussian filter, finds
 
 ## License and attribution
 
-Original starter code and documentation: [MIT](LICENSE). ParticleLocSeg and the Wei benchmark retain **CC BY 4.0** licenses; cite the datasets and associated papers listed in [data/README.md](data/README.md). Downloaded datasets and generated outputs are excluded from Git.
+Original starter code and documentation: [MIT](LICENSE). This standalone Team Tiksi repository preserves the history and attribution of the public challenge starter at <https://github.com/DL4EM/michack3-trustworthy-atoms>. ParticleLocSeg and the Wei benchmark retain **CC BY 4.0** licenses; cite the datasets and associated papers listed in [data/README.md](data/README.md). Downloaded datasets and generated outputs are excluded from Git.

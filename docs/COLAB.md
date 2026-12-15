@@ -1,6 +1,6 @@
 # Google Colab
 
-[Open the starter notebook](https://colab.research.google.com/github/DL4EM/michack3-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) and choose **Runtime → Run all**. Setup installs the code and runs the procedural example. Save a copy in Drive to keep your notebook changes.
+[Open the notebook](https://colab.research.google.com/github/fznumber/tiksi-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) and choose **Runtime → Run all**. Setup installs the code and runs the procedural example. Save a copy in Drive to keep your notebook changes.
 
 ## Public data
 
