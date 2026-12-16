@@ -1,127 +1,259 @@
 # Can we trust the atoms?
 
-**When an image gets cleaner, do its atomic measurements get better?** Build a system that locates atomic columns, detects changes in measured positions or column detections after enhancement, and identifies unreliable measurements.
+**Microscopy Hackathon 3 · Challenge 1.18**  
+**Team Tilcayos** · CPU-only · deterministic · fully open
 
-A public-data challenge for [Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/), open to every site. Run the starter on a laptop or in Google Colab; no GPU is needed.
+> When an image gets cleaner, do its atomic measurements get better?
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/tilcayos-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) **or [run locally](#run-locally)**
+We built a system that detects projected atomic columns in raw and enhanced
+STEM images, exposes every measurement change caused by enhancement, and
+ranks images that are likely to produce unreliable detections.
 
-## The scientific problem
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/tilcayos-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb)
 
-Atomic-resolution scanning transmission electron microscopy (STEM) helps researchers study the arrangement of materials at interfaces, around defects and within nanoparticles. Measuring the positions and spacings of projected atomic columns can reveal changes in lattice structure and, with suitable calibration and analysis, local strain. In this challenge, the objects we locate are **atomic columns in a two-dimensional projection**: a detected peak can represent several atoms along the beam direction.
+## Final deliverables
 
-These measurements become difficult when images are noisy or some columns have weak contrast. Denoising can make a lattice easier to see, but it can also shift a peak, merge neighboring peaks, suppress a weak column or introduce a peak that the original data do not support. A small change in the image can therefore change a measured spacing or the apparent location of a structural irregularity. A missing detection may look like a defect; it does not by itself establish that an atom is physically absent. Visual sharpness alone gives little guidance about which measurements survived enhancement faithfully.
+| Deliverable | Link |
+|---|---|
+| Two-minute narrated video | [MP4, 1080p, 111.0 s](submissions/reto-1-18/video/tilcayos-reto-1-18.mp4) |
+| Video captions | [SRT](submissions/reto-1-18/video/tilcayos-reto-1-18.srt) |
+| Two-page scientific document | [PDF, A4](submissions/reto-1-18/document/tilcayos-reto-1-18.pdf) |
+| Standalone experimental predictions | [predictions.csv](submissions/reto-1-18/experimental/predictions.csv) |
+| Complete checksum-verified package | [submissions/reto-1-18/](submissions/reto-1-18/) |
+| Frozen method and protocol | [docs/team-method.md](docs/team-method.md) |
+| Full results and interpretation | [docs/team-results.md](docs/team-results.md) |
+| Scientific write-up source | [docs/team-submission.md](docs/team-submission.md) |
+| Video storyboard and narration | [docs/team-video-storyboard.md](docs/team-video-storyboard.md) |
 
-The central question is **whether enhancement improves the measurements, and whether we can tell when it fails**. Compare the same column finder before and after denoising so that the effect of enhancement can be isolated. Look at both detection and position accuracy: a method may locate its surviving detections more precisely while missing difficult columns. The starter already illustrates this tradeoff on the experimental images, where Gaussian smoothing reduces the error among matched columns but also lowers detection F1. Confidence should help distinguish dependable measurements from images or regions that need closer inspection.
+## Headline results
 
-The public datasets let you approach this question from two directions. Procedural synthetic scenes provide known column coordinates and repeated noise variants, making it possible to examine how errors change with noise while keeping the underlying scene fixed. Experimental STEM images then test whether the method transfers to real contrast and structure. The synthetic scenes use Gaussian peaks, so success there may not carry over to experiment. Experimental annotations are approximate references, which makes inspecting overlays and explaining disagreements part of the scientific work.
+All metrics use the challenge's shared **2-pixel one-to-one matching radius**
+and report **full coverage**: no image or prediction is filtered from the
+headline result. An image succeeds when F1 is at least 0.8.
 
-Teams can investigate which coordinates remain stable after enhancement, where columns are gained or lost in the detection results, and whether confidence learned on synthetic data predicts failures on real images. You might improve a detector, compare denoisers, calibrate a reliability estimate or flag regions for review. A strong method that works directly on raw images is equally useful. The aim is to understand when an image supports a reliable structural measurement and to make the remaining uncertainty visible.
+| Evaluation | Raw starter F1 | Gaussian starter F1 | **Tilcayos F1** | Tilcayos matched error (px) |
+|---|---:|---:|---:|---:|
+| Full synthetic test: 404 scenes / 4,848 images | 0.8288 | 0.9558 | **0.9742** | **0.4013** |
+| Experimental transfer: 10 images | 0.9436 | 0.9274 | **0.9521** | **0.2581** |
 
-## Start here
+At 50% accepted coverage on the synthetic test, the proposed failure ranker
+reduces the accepted-image failure rate from **4.414%** (Gaussian starter) to
+**0.124%**, while retaining **49.938% reliable yield over all images**.
 
-### Google Colab
+![Full-coverage quality and selective reliability](submissions/reto-1-18/synthetic-test/results.png)
 
-Click the badge, then choose **Runtime → Run all**. The notebook installs the starter and runs a small CPU example automatically. No local installation is needed. Save a copy in Drive to keep your changes. A separate cell runs the **1.33 MB public experimental dataset** when you enable it.
+## Why this question matters
 
-For your own GPU model, select **Runtime → Change runtime type → GPU** before running setup. The NumPy/SciPy baseline uses the CPU; GPU availability varies. The notebook includes results export. See the [Colab guide](docs/COLAB.md) for hardware and saving work.
+A detected maximum in a two-dimensional STEM projection represents an
+**atomic column**, not necessarily a single atom. Enhancement can make a
+lattice easier to see, but it can also move a maximum, merge neighbouring
+columns, suppress a weak column, or create a maximum unsupported by the raw
+data. Visual sharpness alone therefore does not establish measurement
+validity.
 
-### Run locally
+Our central distinction is:
 
-Python 3.10 or newer; no GPU required:
+> **A cleaner image is not automatically a better measurement.** Raw and
+> enhanced measurements must be compared explicitly, and their disagreement
+> must remain visible.
+
+## Our method
+
+### 1. Frozen detector and enhancement
+
+The same local-max/centroid detector is run in four configurations:
+
+| Method | Gaussian sigma | Minimum distance | Threshold | Role |
+|---|---:|---:|---:|---|
+| `raw_default` | 0 | 4 px | 0.25 | Official raw starter baseline |
+| `gaussian_default` | 1 | 4 px | 0.25 | Official Gaussian starter baseline |
+| `raw_matched` | 0 | 3 px | 0.15 | Raw support view using proposal settings |
+| **`enhanced`** | **1.5** | **3 px** | **0.15** | **Frozen Tilcayos proposal** |
+
+The proposal was selected using **synthetic validation data only**. Its
+improvement over Gaussian is a joint detector-plus-enhancement result; we do
+not attribute it to smoothing alone. The controlled enhancement comparison
+remains `raw_default` versus `gaussian_default`.
+
+### 2. One-to-one raw/enhanced audit
+
+Every proposed enhanced detection is matched one-to-one with a raw detection
+within 2 pixels. Each detection receives an auditable state:
+
+- **stable** — present in both views, displaced by at most 1 pixel;
+- **moved** — present in both views, displaced by more than 1 pixel;
+- **gained** — present only after enhancement;
+- **lost** — present only before enhancement.
+
+These labels are descriptive, not physical verdicts. A lost raw maximum may be
+noise, and an approximate reference may omit a real column.
+
+### 3. Two levels of reliability
+
+- **Per column:** local prominence combined with raw/enhanced geometric
+  agreement. Enhancement-only detections receive low reliability. This is a
+  geometric review signal, not a probability.
+- **Per image:** a 25-feature logistic model predicts whether full-image F1 is
+  below 0.8. It is fitted only on 96 grouped synthetic validation scenes
+  (1,152 images); all 12 noise variants of a scene remain in one fold.
+  Reference coordinates are never features or inference inputs.
+
+The frozen model is a deterministic **3,100-byte JSON** file with SHA-256:
+
+```text
+ea57fbaf53b2a394e4064ce065f30b5e40d6f565004e6fe31977f151a63cc365
+```
+
+## What changed in the experimental images?
+
+The paired audit contains:
+
+| Change | Count |
+|---|---:|
+| Stable | 725 |
+| Moved by more than 1 px | 14 |
+| Gained after enhancement | 0 |
+| Lost after enhancement | 26 |
+
+The proposal finds 35 of the 51 columns missed by the Gaussian starter, with
+only two additional detections and slightly lower matched position error.
+The median displacement among surviving detections is 0.279 px.
+
+![Experimental raw/enhanced audit](submissions/reto-1-18/experimental/trustworthy.png)
+
+## Failure analysis is part of the result
+
+The lowest-F1 synthetic image, `ladder-00203-noise-11`, has F1 0.1887 and
+confidence 0.00631, so the ranker correctly places it near the bottom.
+`ladder-00325-noise-10` has F1 0.1892 and confidence 0.0000078.
+
+The method is not perfect: `ladder-00010-noise-11` has F1 0.505 but confidence
+0.142, so some failure modes remain only intermediate risk. The weakest
+experimental image (`00007`) reaches F1 0.9067; its limitation is precision
+(0.8395), not recall (0.9855).
+
+![Lowest-F1 synthetic failure](submissions/reto-1-18/synthetic-test/worst_failure.png)
+
+## Important limitations
+
+- The synthetic scenes are procedural Gaussian lattices, not multislice or
+  electron-dose simulations.
+- A detected peak is a projected atomic column, not necessarily one atom.
+- A missing detection is **not** evidence of a vacancy or atomic absence.
+- Experimental annotations are approximate references.
+- Pooled pixel errors are not a common physical resolution; ParticleLocSeg
+  provides no verified per-image pixel calibration.
+- Ten experimental images cannot establish universal transfer robustness.
+- All ten experimental images pass F1 >= 0.8 and their learned confidences are
+  nearly saturated, so synthetic-to-experimental calibration is **not
+  demonstrated**.
+
+We report these limits because the challenge asks whether measurements can be
+trusted, not only whether a detector can score well.
+
+## Reproduce the method
+
+### Local installation
+
+Python 3.10 or newer; no GPU is required.
 
 ```bash
 git clone https://github.com/fznumber/tilcayos-trustworthy-atoms.git
 cd tilcayos-trustworthy-atoms
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[notebook]'
-jupyter lab notebooks/01_getting_started.ipynb
+python -m pip install -e '.[confidence]'
 ```
 
-Run the notebook cells from the top. On Windows PowerShell, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` for the environment steps.
+### Download and prepare public data
 
-## Tilcayos team method
+```bash
+python -m atoms_challenge.cli download --kind ladder --allow-large
+python -m atoms_challenge.cli download
+python -m atoms_challenge.cli prepare --kind ladder --allow-large \
+  --source data/raw/simulated_SSIM_test_set.pkl \
+  --out data/prepared/ladder-all
+python -m atoms_challenge.cli prepare \
+  --source data/raw/experimental_test_set.pkl \
+  --out data/prepared/experimental
+```
 
-**Team repository:** <https://github.com/fznumber/tilcayos-trustworthy-atoms>  
-**Submission index:** [`SUBMISSION.md`](SUBMISSION.md)
-
-This branch adds a frozen, CPU-only method for the challenge question: compare
-the same detector before and after enhancement, classify every raw/enhanced
-change, and rank unreliable images without dropping images from evaluation.
+### Evaluate the frozen method
 
 ```bash
 python -m atoms_challenge.cli trustworthy \
   --data data/prepared/ladder-all --split test \
   --out outputs/trustworthy-ladder-all-test
+python -m atoms_challenge.cli trustworthy \
+  --data data/prepared/experimental --split test \
+  --out outputs/trustworthy-experimental
 ```
 
-The command writes a scorer-compatible standalone
-`predictions_enhanced.csv`, a multi-method `predictions.csv`, a row-level
-`changes.csv` (`stable`, `moved`, `gained`, `lost`), metrics, selective
-coverage curves, and a figure with references and flagged unreliable regions.
-The proposed detector/enhancement parameters were selected on synthetic
-validation scenes. A small logistic model trained only on grouped synthetic
-validation data ranks image-level failure risk; it is included as JSON and
-uses no reference coordinates at inference.
-
-See the [frozen protocol](docs/team-method.md) and
-[results and scientific interpretation](docs/team-results.md) for the full
-reproduction commands, data splits, ablations, limitations, and final scores.
-The ready-to-submit package is indexed in [`SUBMISSION.md`](SUBMISSION.md).
-
-| Evaluation | Raw starter F1 | Gaussian starter F1 | Proposed F1 |
-|---|---:|---:|---:|
-| Full synthetic test (404 scenes / 4848 images) | 0.8288 | 0.9558 | **0.9742** |
-| Experimental transfer (10 images) | 0.9436 | 0.9274 | **0.9521** |
-
-At 50% accepted coverage on the synthetic test, the proposed failure ranker
-reduces the accepted-image failure rate from 4.414% to 0.124%.
-
-### Final deliverables
-
-- [Two-page scientific document](submissions/reto-1-18/document/tilcayos-reto-1-18.pdf)
-  — A4 PDF generated from the frozen results and limitations.
-- [Two-minute video](submissions/reto-1-18/video/tilcayos-reto-1-18.mp4)
-  — 111.0 seconds, 1920x1080, English voice-over with an SRT caption track.
-- [Complete submission package](submissions/reto-1-18/README.md)
-  — standalone predictions, metrics, change audit, figures, frozen model,
-  environment record, and SHA-256 manifest.
-- [Video storyboard and narration](docs/team-video-storyboard.md) and
-  [document source](docs/team-submission.md).
-
-## Public data
-
-Start with ten annotated ParticleLocSeg STEM images (**1.33 MB**) using the notebook's public-data cell or the [download commands](data/README.md#run-the-experimental-dataset). Develop on synthetic validation scenes, freeze your method, then evaluate experimental transfer.
-
-The [controlled noise ladder](data/README.md#use-the-controlled-noise-ladder) adds 500 synthetic scenes with 12 noise variants each (**1.05 GB**). Keep variants of each scene in one split. The larger training set and Wei transfer dataset are optional.
-
-**Wei data correction:** the optional importer now excludes ten mismatched `/raw` records (`0145`–`0154`), leaving 94 images in the audited download. If you already prepared Wei data, pull this update and prepare it again in a new directory before scoring. See the [integrity notice and grouping guidance](data/README.md#wei-integrity-notice).
-
-## What to submit
-
-1. A runnable method and environment instructions, with declared external training data/models.
-2. Coordinates and image confidence using the [prediction CSV contract](docs/evaluation.md#prediction-format).
-3. Full-coverage detection and localization results, plus reliability versus coverage. Include every evaluation image, even failures.
-4. One figure showing original/enhanced images, references, predictions, and unreliable regions; discuss at least one failure.
-5. A short scientific interpretation: what does the data demonstrate, and what does it not establish?
-
-Evaluate your predictions using the supplied scorer:
+The command writes full-coverage metrics, per-image results, selective
+coverage curves, a row-level change audit, standalone scorer-compatible
+predictions, and figures. To reproduce the confidence model byte-for-byte:
 
 ```bash
-python -m atoms_challenge.cli evaluate --data data/prepared/experimental --predictions outputs/experimental/predictions.csv --method gaussian --out outputs/rescored
+PYTHONPATH=src python scripts/fit_image_confidence.py \
+  --data data/prepared/ladder-all --split validation \
+  --out src/atoms_challenge/models/image_confidence.json
 ```
 
-Use the shared **2-pixel** matching tolerance and **F1 ≥ 0.8** image-success threshold. See [evaluation rules](docs/evaluation.md), [data and licenses](data/README.md), and [baseline results](docs/baseline-results.md).
+### Verify the submitted package
 
-## A manageable three-day project
+```bash
+cd submissions/reto-1-18
+sha256sum -c MANIFEST.sha256
+```
 
-- **Day 1:** reproduce raw versus Gaussian baseline; inspect coordinate conventions, grouped splits, and failures.
-- **Day 2:** improve either localization, enhancement reliability, or confidence. Keep the comparison controlled.
-- **Day 3:** freeze the method, evaluate transfer, explain the tradeoff, and prepare a short demonstration.
+Run the test suite from the repository root:
 
-The baseline normalizes intensities, optionally applies a Gaussian filter, finds local maxima and refines positions with a local centroid. Improve any component while keeping the comparison controlled.
+```bash
+PYTHONPATH=src python -m pytest -q
+```
 
-## License and attribution
+## Repository map
 
-Original starter code and documentation: [MIT](LICENSE). This standalone Team Tilcayos repository preserves the history and attribution of the public challenge starter at <https://github.com/DL4EM/michack3-trustworthy-atoms>. ParticleLocSeg and the Wei benchmark retain **CC BY 4.0** licenses; cite the datasets and associated papers listed in [data/README.md](data/README.md). Downloaded datasets and generated outputs are excluded from Git.
+```text
+src/atoms_challenge/
+  trustworthy.py       # detector comparison, audit, reliability, figures
+  cli.py               # trustworthy subcommand
+  models/              # frozen 25-feature confidence model
+scripts/
+  fit_image_confidence.py
+  render_submission_doc.py
+  make_submission_video.py
+docs/team-*.md         # protocol, results, write-up and storyboard
+submissions/reto-1-18/ # final predictions, metrics, PDF, video and manifest
+tests/                 # core and trustworthy-pipeline tests
+```
+
+## Data, models, and declaration
+
+- **External training data:** none beyond the challenge's public ParticleLocSeg
+  synthetic validation split.
+- **Pretrained models:** none.
+- **Trained artifact:** one 25-feature logistic model, fitted on 1,152
+  synthetic validation images from 96 base scenes with grouped five-fold CV.
+- **Experimental references:** evaluation-only; never used for parameter
+  selection, model fitting, filtering, or inference.
+- **Detection/evaluation:** shared 2-pixel one-to-one matching; full-coverage
+  F1; F1 >= 0.8 image-success threshold.
+- **Selective evaluation:** images are ranked by confidence, not filtered by
+  the scorer. Full-coverage and accepted-subset results are both reported.
+- **Determinism:** fixed detector parameters, fixed model coefficients, fixed
+  CV seed 2026; no stochastic inference.
+
+## Attribution and license
+
+ParticleLocSeg data: Henrik Eliasson, “Model Weights and Data”, Zenodo
+(2024), DOI <https://doi.org/10.5281/zenodo.10887716>, CC BY 4.0. Associated
+paper: Eliasson & Erni, *npj Computational Materials* (2024), DOI
+<https://doi.org/10.1038/s41524-024-01360-0>.
+
+This standalone Team Tilcayos repository was developed from the public
+challenge starter at
+<https://github.com/DL4EM/michack3-trustworthy-atoms>; its history, MIT
+license, and attribution are preserved. The upstream organization does not
+sponsor or endorse this solution. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+and [LICENSE](LICENSE).
