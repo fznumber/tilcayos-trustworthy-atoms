@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "michack3-trustworthy-atoms"
+name = "tilcayos-trustworthy-atoms"
 version = "0.1.0"
 description = "Can we trust the atoms? A public-data microscopy challenge starter"
 requires-python = ">=3.10"

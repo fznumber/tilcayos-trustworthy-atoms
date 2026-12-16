@@ -32,7 +32,7 @@ Python 3.10 or newer; no GPU required:
 
 ```bash
 git clone https://github.com/fznumber/tilcayos-trustworthy-atoms.git
-cd michack3-trustworthy-atoms
+cd tilcayos-trustworthy-atoms
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[notebook]'
