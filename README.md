@@ -15,15 +15,21 @@ ranks images that are likely to produce unreliable detections.
 
 | Deliverable | Link |
 |---|---|
-| Two-minute narrated video | [MP4, 1080p, 111.0 s](submissions/reto-1-18/video/tilcayos-reto-1-18.mp4) |
-| Video captions | [SRT](submissions/reto-1-18/video/tilcayos-reto-1-18.srt) |
-| Two-page scientific document | [PDF, A4](submissions/reto-1-18/document/tilcayos-reto-1-18.pdf) |
+| Two-minute narrated video | [MP4, 1080p, 111.0 s](https://fznumber.github.io/rl-stem-web/docs/assets/reto-1-18/tilcayos-reto-1-18.mp4) · [direct download](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.mp4) |
+| Video captions | [SRT](https://fznumber.github.io/rl-stem-web/docs/assets/reto-1-18/tilcayos-reto-1-18.srt) · [direct download](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.srt) |
+| Two-page scientific document | [Open PDF](https://fznumber.github.io/rl-stem-web/docs/assets/reto-1-18/tilcayos-reto-1-18.pdf) · [direct download](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.pdf) · [Markdown source](submissions/reto-1-18/document/tilcayos-reto-1-18.md) |
 | Standalone experimental predictions | [predictions.csv](submissions/reto-1-18/experimental/predictions.csv) |
-| Complete checksum-verified package | [submissions/reto-1-18/](submissions/reto-1-18/) |
+| Complete checksum-verified package | [repository folder](submissions/reto-1-18/) · [one-file ZIP](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18-submission.zip) |
 | Frozen method and protocol | [docs/team-method.md](docs/team-method.md) |
 | Full results and interpretation | [docs/team-results.md](docs/team-results.md) |
 | Scientific write-up source | [docs/team-submission.md](docs/team-submission.md) |
 | Video storyboard and narration | [docs/team-video-storyboard.md](docs/team-video-storyboard.md) |
+
+The PDF is a complete, unencrypted, two-page A4 document. It passes
+`pdfinfo`, Ghostscript and text-extraction checks. If GitHub's embedded file
+viewer is blocked by a browser, use **Open PDF** or **direct download**; both
+serve the same file (SHA-256
+`92dbb2563f0b41097c2071f39814ad50dbdfc847b6ee23eb8d32a7ec5caeaac6`).
 
 ## Headline results
 

@@ -10,6 +10,21 @@ scientific interpretation. It also includes the final two-page scientific
 document, the 111.0-second video with voice-over and captions, and the frozen
 model needed to reproduce the reported results.
 
+## Direct downloads
+
+- [Open the two-page PDF](https://fznumber.github.io/rl-stem-web/docs/assets/reto-1-18/tilcayos-reto-1-18.pdf)
+  · [download the PDF](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.pdf)
+- [Watch the final video](https://fznumber.github.io/rl-stem-web/docs/assets/reto-1-18/tilcayos-reto-1-18.mp4)
+  · [download the video](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.mp4)
+- [Download the captions](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.srt)
+- [Download this complete package as one ZIP](https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18-submission.zip)
+
+The PDF is a complete, unencrypted, two-page A4 document. It passes
+`pdfinfo`, Ghostscript and text-extraction checks; its SHA-256 is
+`92dbb2563f0b41097c2071f39814ad50dbdfc847b6ee23eb8d32a7ec5caeaac6`.
+The PDF, Markdown and HTML sources are included below, so the document never
+depends on a single viewer.
+
 ## Method in one paragraph
 
 A local-max/centroid detector is run before and after Gaussian enhancement.

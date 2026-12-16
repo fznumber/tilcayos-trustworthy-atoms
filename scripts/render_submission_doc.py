@@ -86,7 +86,7 @@ def main():
         check=True,
     )
     if not pdf.exists():
-        raise FileNotFoundError(f"LibreOffice did not create {pdf}")
+        raise FileNotFoundError(f"Chrome did not create {pdf}")
     info = subprocess.run(
         ["pdfinfo", str(pdf)],
         check=True,
@@ -98,7 +98,16 @@ def main():
         for line in info.splitlines()
         if line.startswith("Pages:")
     )
-    print(f"wrote {pdf} ({pages} pages)")
+    page_size = next(
+        line.split(":", 1)[1].strip()
+        for line in info.splitlines()
+        if line.startswith("Page size:")
+    )
+    if pages != "2":
+        raise RuntimeError(f"expected exactly 2 A4 pages, got {pages}: {pdf}")
+    if "A4" not in page_size:
+        raise RuntimeError(f"expected A4 page size, got {page_size}: {pdf}")
+    print(f"wrote {pdf} ({pages} pages, {page_size})")
 
 
 if __name__ == "__main__":
